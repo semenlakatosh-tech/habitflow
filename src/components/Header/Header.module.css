@@ -1,0 +1,66 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 16px 40px;
+  border-bottom: 1px solid var(--color-text);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.login,
+.register {
+  padding: 6px 16px;
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.register {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+}
+
+.link,
+.active {
+  padding: 4px 14px;
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.active {
+  border-color: transparent;
+  color: var(--color-accent);
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+}
