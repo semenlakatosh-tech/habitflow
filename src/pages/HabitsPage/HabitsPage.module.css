@@ -1,0 +1,82 @@
+.main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.add {
+  padding: 6px 16px;
+  border: 1px dashed var(--color-text);
+  border-radius: var(--radius);
+  font-size: 14px;
+}
+
+.progressRow {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 32px;
+  font-size: 12px;
+}
+
+.progressValue {
+  color: var(--color-accent);
+}
+
+.bar {
+  height: 4px;
+  margin-top: 8px;
+  background: var(--color-line);
+}
+
+.fill {
+  height: 100%;
+  background: var(--color-accent);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.form {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius);
+}
+
+.form button {
+  padding: 8px 16px;
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius);
+}
+
+.form .save {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.message {
+  margin-top: 32px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
