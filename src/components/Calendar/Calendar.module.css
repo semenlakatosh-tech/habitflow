@@ -1,0 +1,84 @@
+.calendar {
+  padding: 24px 32px;
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-text);
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.arrows button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius);
+  font-size: 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.weekDay {
+  padding-bottom: 8px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.empty {
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius);
+}
+
+.day,
+.done {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 56px;
+  padding: 6px 8px;
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius);
+  font-size: 12px;
+}
+
+.done {
+  border-color: var(--color-accent);
+}
+
+.mark {
+  align-self: center;
+  color: var(--color-muted);
+}
+
+.done .mark {
+  color: var(--color-accent);
+}
+
+.legend {
+  display: flex;
+  gap: 24px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-text);
+  font-size: 13px;
+}
