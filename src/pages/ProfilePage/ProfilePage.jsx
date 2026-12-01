@@ -7,7 +7,7 @@ import { getInitials } from '../../utils/getInitials.js';
 import styles from './ProfilePage.module.css';
 
 function ProfilePage() {
-  const { user, updateUser, logout } = useAuth();
+  const { user, updateUser } = useAuth();
   const { habits } = useHabits();
   const [name, setName] = useState(user.name);
   const [email, setEmail] = useState(user.email);
@@ -69,9 +69,6 @@ function ProfilePage() {
           {message && <p className={styles.message}>{message}</p>}
 
           <div className={styles.buttons}>
-            <button type="button" className={styles.logout} onClick={logout}>
-              Вийти
-            </button>
             <button type="submit" className={styles.save}>
               Зберегти
             </button>

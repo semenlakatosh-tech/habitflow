@@ -51,16 +51,56 @@
   color: var(--color-accent);
 }
 
+.account {
+  position: relative;
+  margin-left: auto;
+}
+
 .avatar {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 36px;
   height: 36px;
-  margin-left: auto;
+  border: none;
   border-radius: 50%;
   background: var(--color-accent);
   color: #fff;
   font-size: 13px;
   font-weight: 500;
+}
+
+.menu {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  padding: 16px;
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.menuName {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.menuEmail {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.menuItem {
+  padding: 8px 0;
+  border: none;
+  font-size: 14px;
+  text-align: left;
+  text-decoration: none;
 }

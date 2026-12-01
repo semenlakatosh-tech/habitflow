@@ -10,19 +10,24 @@ export function useHabits() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    request(`/habits?userId=${user.id}`)
-      .then((data) => setHabits(data))
+    request(`/users/${user.id}`)
+      .then((data) => setHabits(data.habits || []))
       .catch((err) => setError(err.message))
       .finally(() => setIsLoading(false));
   }, [user.id]);
 
-  async function addHabit(title, goal) {
-    const created = await request('/habits', {
-      method: 'POST',
-      body: JSON.stringify({ userId: user.id, title, goal, doneDates: [] }),
+  async function saveHabits(newHabits) {
+    const updated = await request(`/users/${user.id}`, {
+      method: 'PUT',
+      body: JSON.stringify({ habits: newHabits }),
     });
 
-    setHabits([...habits, created]);
+    setHabits(updated.habits);
+  }
+
+  async function addHabit(title, goal) {
+    const habit = { id: String(Date.now()), title, goal, doneDates: [] };
+    await saveHabits([...habits, habit]);
   }
 
   async function toggleHabit(habit) {
@@ -31,17 +36,15 @@ export function useHabits() {
       ? habit.doneDates.filter((date) => date !== today)
       : [...habit.doneDates, today];
 
-    const updated = await request(`/habits/${habit.id}`, {
-      method: 'PATCH',
-      body: JSON.stringify({ doneDates }),
-    });
-
-    setHabits(habits.map((item) => (item.id === habit.id ? updated : item)));
+    await saveHabits(
+      habits.map((item) =>
+        item.id === habit.id ? { ...item, doneDates } : item,
+      ),
+    );
   }
 
   async function deleteHabit(id) {
-    await request(`/habits/${id}`, { method: 'DELETE' });
-    setHabits(habits.filter((item) => item.id !== id));
+    await saveHabits(habits.filter((item) => item.id !== id));
   }
 
   return { habits, isLoading, error, addHabit, toggleHabit, deleteHabit };

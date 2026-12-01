@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3001';
+const API_URL = 'https://6b0ebdcc9c7de9cee406c7de.mockapi.io/api/v1';
 
 export async function request(path, options = {}) {
   let response;
