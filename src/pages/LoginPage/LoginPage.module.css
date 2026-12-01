@@ -6,6 +6,7 @@
 }
 
 .logo {
+  text-decoration: none;
   margin-bottom: 32px;
   font-size: 28px;
   font-weight: 600;
@@ -54,6 +55,8 @@
 }
 
 .submit {
+  text-align: center;
+  text-decoration: none;
   margin-top: 8px;
   padding: 10px;
   border: 1.5px solid var(--color-accent);

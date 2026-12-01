@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import Header from '../../components/Header/Header.jsx';
 import Footer from '../../components/Footer/Footer.jsx';
 import styles from './HomePage.module.css';
@@ -27,7 +28,9 @@ function HomePage() {
           <p className={styles.subtitle}>
             Відмічай звички щодня і бач свій прогрес
           </p>
-          <button className={styles.start}>Почати</button>
+          <Link to="/login" className={styles.start}>
+            Почати
+          </Link>
         </section>
 
         <table className={styles.table}>

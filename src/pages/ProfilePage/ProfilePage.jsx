@@ -1,11 +1,12 @@
 import Header from '../../components/Header/Header.jsx';
 import Footer from '../../components/Footer/Footer.jsx';
+import { Link } from 'react-router';
 import styles from './ProfilePage.module.css';
 
 function ProfilePage() {
   return (
     <div>
-      <Header active="profile" />
+      <Header />
 
       <main className={styles.main}>
         <aside className={styles.user}>
@@ -42,9 +43,9 @@ function ProfilePage() {
           />
 
           <div className={styles.buttons}>
-            <button type="button" className={styles.logout}>
+            <Link to="/" className={styles.logout}>
               Вийти
-            </button>
+            </Link>
             <button type="button" className={styles.save}>
               Зберегти
             </button>

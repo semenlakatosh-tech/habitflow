@@ -30,7 +30,7 @@ const habits = [
 function HabitsPage() {
   return (
     <div>
-      <Header active="habits" />
+      <Header />
 
       <main className={styles.main}>
         <div className={styles.top}>

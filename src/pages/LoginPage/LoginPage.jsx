@@ -1,9 +1,12 @@
+import { Link } from 'react-router';
 import styles from './LoginPage.module.css';
 
 function LoginPage() {
   return (
     <main className={styles.page}>
-      <p className={styles.logo}>habitflow</p>
+      <Link to="/" className={styles.logo}>
+        habitflow
+      </Link>
 
       <form className={styles.card}>
         <h1 className={styles.title}>Вхід</h1>
@@ -29,9 +32,9 @@ function LoginPage() {
         </div>
         <input id="password" type="password" className={styles.input} />
 
-        <button type="button" className={styles.submit}>
+        <Link to="/habits" className={styles.submit}>
           Увійти →
-        </button>
+        </Link>
 
         <p className={styles.bottom}>
           Немає акаунту? <a href="#">Реєстрація</a>

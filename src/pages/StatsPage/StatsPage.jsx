@@ -13,7 +13,7 @@ const novemberDays = Array.from(
 function StatsPage() {
   return (
     <div>
-      <Header active="stats" />
+      <Header />
 
       <main className={styles.main}>
         <div className={styles.top}>

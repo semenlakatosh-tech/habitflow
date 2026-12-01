@@ -1,32 +1,41 @@
+import { Link, NavLink } from 'react-router';
 import styles from './Header.module.css';
 
 const links = [
-  { id: 'habits', title: 'звички' },
-  { id: 'stats', title: 'статистика' },
-  { id: 'profile', title: 'профіль' },
+  { path: '/habits', title: 'звички' },
+  { path: '/stats', title: 'статистика' },
+  { path: '/profile', title: 'профіль' },
 ];
 
-function Header({ isGuest, active }) {
+function Header({ isGuest }) {
   return (
     <header className={styles.header}>
-      <span className={styles.logo}>habitflow</span>
+      <Link to="/" className={styles.logo}>
+        habitflow
+      </Link>
 
       {isGuest ? (
         <div className={styles.buttons}>
-          <button className={styles.login}>Увійти</button>
-          <button className={styles.register}>Реєстрація</button>
+          <Link to="/login" className={styles.login}>
+            Увійти
+          </Link>
+          <Link to="/login" className={styles.register}>
+            Реєстрація
+          </Link>
         </div>
       ) : (
         <>
           <nav className={styles.nav}>
             {links.map((link) => (
-              <a
-                key={link.id}
-                href="#"
-                className={link.id === active ? styles.active : styles.link}
+              <NavLink
+                key={link.path}
+                to={link.path}
+                className={({ isActive }) =>
+                  isActive ? styles.active : styles.link
+                }
               >
                 {link.title}
-              </a>
+              </NavLink>
             ))}
           </nav>
           <span className={styles.avatar}>СЛ</span>
