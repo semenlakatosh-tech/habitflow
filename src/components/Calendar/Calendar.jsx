@@ -2,10 +2,20 @@ import styles from './Calendar.module.css';
 
 const weekDays = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'НД'];
 
-function Calendar({ title, emptyDays, days }) {
+function Calendar({ title, emptyDays, days, onPrev, onNext }) {
   return (
     <div className={styles.calendar}>
-      <h2 className={styles.title}>{title}</h2>
+      <div className={styles.top}>
+        <h2 className={styles.title}>{title}</h2>
+        <div className={styles.arrows}>
+          <button onClick={onPrev} aria-label="Попередній місяць">
+            ‹
+          </button>
+          <button onClick={onNext} aria-label="Наступний місяць">
+            ›
+          </button>
+        </div>
+      </div>
 
       <div className={styles.grid}>
         {weekDays.map((day) => (
@@ -18,10 +28,12 @@ function Calendar({ title, emptyDays, days }) {
           <span key={`empty-${i}`} className={styles.empty} />
         ))}
 
-        {days.map((isDone, i) => (
-          <div key={i} className={isDone ? styles.done : styles.day}>
+        {days.map((status, i) => (
+          <div key={i} className={status ? styles.done : styles.day}>
             <span>{i + 1}</span>
-            <span className={styles.mark}>{isDone ? '✓' : '—'}</span>
+            {status !== null && (
+              <span className={styles.mark}>{status ? '✓' : '—'}</span>
+            )}
           </div>
         ))}
       </div>

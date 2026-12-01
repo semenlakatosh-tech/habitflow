@@ -1,4 +1,6 @@
 import { Link, NavLink } from 'react-router';
+import { useAuth } from '../../hooks/useAuth.js';
+import { getInitials } from '../../utils/getInitials.js';
 import styles from './Header.module.css';
 
 const links = [
@@ -8,6 +10,8 @@ const links = [
 ];
 
 function Header({ isGuest }) {
+  const { user } = useAuth();
+
   return (
     <header className={styles.header}>
       <Link to="/" className={styles.logo}>
@@ -19,7 +23,7 @@ function Header({ isGuest }) {
           <Link to="/login" className={styles.login}>
             Увійти
           </Link>
-          <Link to="/login" className={styles.register}>
+          <Link to="/register" className={styles.register}>
             Реєстрація
           </Link>
         </div>
@@ -38,7 +42,7 @@ function Header({ isGuest }) {
               </NavLink>
             ))}
           </nav>
-          <span className={styles.avatar}>СЛ</span>
+          <span className={styles.avatar}>{getInitials(user.name)}</span>
         </>
       )}
     </header>

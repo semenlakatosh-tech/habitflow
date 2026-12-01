@@ -107,3 +107,9 @@
   border-color: var(--color-accent);
   color: var(--color-accent);
 }
+
+.message {
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--color-accent);
+}

@@ -28,7 +28,7 @@ function HomePage() {
           <p className={styles.subtitle}>
             Відмічай звички щодня і бач свій прогрес
           </p>
-          <Link to="/login" className={styles.start}>
+          <Link to="/register" className={styles.start}>
             Почати
           </Link>
         </section>
